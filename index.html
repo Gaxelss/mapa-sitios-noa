@@ -31,7 +31,7 @@ SITIOS.forEach(s=>{
  const nav=document.createElement('a');nav.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.lat+','+s.lon);nav.target='_blank';nav.rel='noopener';nav.textContent='Cómo llegar en Google Maps';nav.style.cssText='display:inline-block;margin:7px 0;padding:7px 10px;background:#245b8f;color:white;border-radius:5px;text-decoration:none;font-weight:600';pop.appendChild(nav);
  const sub=document.createElement('div');sub.className='popup-subtitulo';sub.textContent='Tareas del sitio';pop.appendChild(sub);
  const ul=document.createElement('ul');ul.className='popup-trabajos';
- (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x+' · '+(s.fechas||[]).join(', ')+' · '+s.estadoFiltro;ul.appendChild(li)});
+ (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
  pop.appendChild(ul);
  m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m}); pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
 });
