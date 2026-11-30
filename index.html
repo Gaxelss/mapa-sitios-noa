@@ -106,6 +106,6 @@ buscador.onAdd=function(){
 buscador.addTo(map);
 
 const info=L.control({position:'bottomleft'});
-info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#D32F2F">●</span> Sitios de la captura <span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
+info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#D32F2F">●</span> Reemplazo filtros de AA <span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
 info.addTo(map);
 </script></body></html>
