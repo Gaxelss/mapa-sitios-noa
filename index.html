@@ -29,13 +29,10 @@ SITIOS.forEach(s=>{
  const meta=document.createElement('div');meta.className='popup-meta';meta.textContent='Código ST: '+s.c+' · '+s.ci+' · '+s.forms+' formularios';pop.appendChild(meta);
  const zona=document.createElement('div');zona.className='popup-meta';zona.textContent='Zona: '+s.zona+' · Estado: '+s.estadoFiltro;pop.appendChild(zona);
  const nav=document.createElement('a');nav.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.lat+','+s.lon);nav.target='_blank';nav.rel='noopener';nav.textContent='Cómo llegar en Google Maps';nav.style.cssText='display:inline-block;margin:7px 0;padding:7px 10px;background:#245b8f;color:white;border-radius:5px;text-decoration:none;font-weight:600';pop.appendChild(nav);
- const fecha=document.createElement('div');fecha.className='popup-meta';fecha.textContent='Fecha programada: '+(s.fechas.length?s.fechas.join(', '):'Sin fecha');pop.appendChild(fecha);
  const sub=document.createElement('div');sub.className='popup-subtitulo';sub.textContent='Tareas del sitio';pop.appendChild(sub);
  const ul=document.createElement('ul');ul.className='popup-trabajos';
  (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x+' · '+(s.fechas||[]).join(', ')+' · '+s.estadoFiltro;ul.appendChild(li)});
  pop.appendChild(ul);
- const hist=document.createElement('div');hist.className='popup-meta';hist.style.marginTop='8px';hist.textContent='Historial de visitas: el export actual no contiene visitas finalizadas ni fechas de última visita.';pop.appendChild(hist);
- const loc=document.createElement('div');loc.className='popup-meta';loc.textContent='Ubicación: '+s.ci+' · Coordenadas: '+s.lat+', '+s.lon;pop.appendChild(loc);
  m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m}); pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
 });
 map.fitBounds(bounds,{padding:[30,30]});
