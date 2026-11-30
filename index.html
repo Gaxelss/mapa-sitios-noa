@@ -14,8 +14,10 @@ html,body,#map{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif}
 /* Ajustes para pantallas táctiles y teléfonos */
 @media (max-width: 600px) {
   html, body, #map { height: 100%; height: 100dvh; width: 100%; overflow: hidden; }
-  .leaflet-top.leaflet-left { top: 8px; left: 8px; right: auto; }
+  .leaflet-top.leaflet-right { top: 58px; right: 8px; left: auto; }
   .buscador-mapa { width: auto !important; max-width: calc(100vw - 32px) !important; }
+  .leaflet-control-layers { margin-top: 8px !important; margin-right: 8px !important; }
+  .buscador-toggle { margin-left: auto; }
   .buscador-toggle { display: block; min-height: 42px; padding: 0 15px; border: 0; border-radius: 9px; background: #245b8f; color: #fff; box-shadow: 0 2px 8px #0004; font-size: 15px; font-weight: 600; cursor: pointer; }
   .buscador-panel { display: none !important; margin-top: 7px; width: min(340px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px); }
   .buscador-abierto .buscador-panel { display: flex !important; }
@@ -26,14 +28,15 @@ html,body,#map{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif}
   .leaflet-control-layers { margin-top: 8px !important; margin-right: 8px !important; }
   .leaflet-control-zoom { margin-right: 10px !important; margin-bottom: 12px !important; }
   .leaflet-control-zoom a { width: 42px !important; height: 42px !important; line-height: 42px !important; font-size: 23px !important; }
-  .leaflet-popup { max-width: calc(100vw - 36px) !important; }
+  .leaflet-popup { max-width: calc(100vw - 28px) !important; }
   .leaflet-popup-content-wrapper { border-radius: 12px; }
-  .leaflet-popup-content { width: auto !important; max-width: calc(100vw - 70px) !important; max-height: 48dvh; overflow-y: auto; margin: 12px 14px; }
-  .popup-sitio { min-width: 0; max-width: 100%; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
-  .popup-titulo { font-size: 17px; }
-  .popup-meta { font-size: 13px; }
+  .leaflet-popup-content { width: calc(100vw - 76px) !important; max-width: 420px !important; max-height: 55dvh; overflow-y: auto; overflow-x: hidden; margin: 12px 14px; }
+  .popup-sitio { min-width: 0; width: 100%; max-width: 100%; font-size: 14px; line-height: 1.45; overflow-wrap: break-word; }
+  .popup-titulo { font-size: 17px; line-height: 1.25; }
+  .popup-meta { font-size: 13px; line-height: 1.4; }
+  .popup-subtitulo { margin-top: 10px; }
   .popup-trabajos { padding-left: 18px; }
-  .popup-trabajos li { margin: 7px 0; }
+  .popup-trabajos li { margin: 6px 0; line-height: 1.4; }
   .popup-sitio a { min-height: 40px; display: inline-flex !important; align-items: center; }
   .leaflet-bottom.leaflet-left { left: 8px; bottom: 8px; }
   .info { max-width: min(245px, calc(100vw - 75px)); padding: 7px 9px; font-size: 11px; line-height: 1.35; }
@@ -71,11 +74,11 @@ SITIOS.forEach(s=>{
  const ul=document.createElement('ul');ul.className='popup-trabajos';
  (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
  pop.appendChild(ul);
- m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
+ m.bindPopup(pop,{maxWidth:460,autoPan:true,autoPanPadding:[18,70]});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
 });
 map.fitBounds(bounds,{padding:[30,30]});
 
-const buscador=L.control({position:'topleft'});
+const buscador=L.control({position:'topright'});
 buscador.onAdd=function(){
  const box=L.DomUtil.create('div','buscador-mapa');
  box.style.cssText='width:min(310px,78vw)';
