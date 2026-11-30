@@ -34,8 +34,6 @@ SITIOS.forEach(s=>{
  const ul=document.createElement('ul');ul.className='popup-trabajos';
  (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x+' · '+(s.fechas||[]).join(', ')+' · '+s.estadoFiltro;ul.appendChild(li)});
  pop.appendChild(ul);
- const checkTitle=document.createElement('div');checkTitle.className='popup-subtitulo';checkTitle.textContent='Checklist orientativo de visita';pop.appendChild(checkTitle);
- const checks=document.createElement('div');['Verificar tareas programadas y equipos asociados','Revisar condiciones generales del sitio','Registrar fotografías y novedades','Informar tareas pendientes antes de retirarse'].forEach(label=>{const row=document.createElement('label');row.style.cssText='display:block;margin:5px 0;font-size:12px';const cb=document.createElement('input');cb.type='checkbox';cb.style.marginRight='6px';row.appendChild(cb);row.appendChild(document.createTextNode(label));checks.appendChild(row)});pop.appendChild(checks);
  const hist=document.createElement('div');hist.className='popup-meta';hist.style.marginTop='8px';hist.textContent='Historial de visitas: el export actual no contiene visitas finalizadas ni fechas de última visita.';pop.appendChild(hist);
  const loc=document.createElement('div');loc.className='popup-meta';loc.textContent='Ubicación: '+s.ci+' · Coordenadas: '+s.lat+', '+s.lon;pop.appendChild(loc);
  m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m}); pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
