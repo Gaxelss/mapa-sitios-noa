@@ -19,7 +19,7 @@ const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribut
 const map=L.map('map',{layers:[calles]});
 L.control.layers({'Mapa de calles':calles,'Mapa oscuro':oscuro,'OpenStreetMap':osm}).addTo(map);
 const COL={Verde:'#2E7D32',Amarillo:'#F9A825',Azul:'#1565C0',Gris:'#757575',Violeta:'#7B1FA2',Revision:'#D97706',Otro:'#BDBDBD'};
-const grupo=L.layerGroup().addTo(map),bounds=[];
+const grupo=L.layerGroup().addTo(map),bounds=[],marcadores=[];
 SITIOS.forEach(s=>{
  const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:COL[s.cat]||'#999',fillOpacity:1});
  const pop=document.createElement('div');pop.className='popup-sitio';
@@ -30,9 +30,23 @@ SITIOS.forEach(s=>{
  const sub=document.createElement('div');sub.className='popup-subtitulo';sub.textContent='Trabajos a realizar';pop.appendChild(sub);
  const ul=document.createElement('ul');ul.className='popup-trabajos';
  (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
- pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);
+ pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
 });
 map.fitBounds(bounds,{padding:[30,30]});
+
+const buscador=L.control({position:'topleft'});
+buscador.onAdd=function(){
+ const box=L.DomUtil.create('div','buscador-mapa');
+ box.style.cssText='background:#fff;padding:9px;border-radius:8px;box-shadow:0 1px 6px #0003;display:flex;gap:5px;align-items:center;max-width:min(340px,78vw)';
+ const input=L.DomUtil.create('input','',box);input.type='search';input.placeholder='Buscar por código ST o nombre...';input.setAttribute('aria-label','Buscar sitio');input.style.cssText='width:220px;max-width:58vw;padding:8px;border:1px solid #bbb;border-radius:5px;font-size:14px';
+ const btn=L.DomUtil.create('button','',box);btn.type='button';btn.textContent='Buscar';btn.style.cssText='padding:8px 10px;border:0;border-radius:5px;background:#245b8f;color:#fff;cursor:pointer;font-size:14px';
+ const msg=L.DomUtil.create('div','',box);msg.style.cssText='display:none;position:absolute;margin-top:76px;background:#fff;padding:6px 9px;border-radius:5px;box-shadow:0 1px 5px #0003;font-size:12px;color:#333';
+ function buscar(){const q=input.value.trim().toLocaleLowerCase('es');if(!q)return;const encontrado=marcadores.find(x=>x.sitio.c.toLowerCase()===q)||marcadores.find(x=>(x.sitio.c+' '+x.sitio.n+' '+x.sitio.ci).toLocaleLowerCase('es').includes(q));if(encontrado){map.flyTo([encontrado.sitio.lat,encontrado.sitio.lon],15);encontrado.marker.openPopup();msg.style.display='none'}else{msg.textContent='No se encontró ningún sitio';msg.style.display='block'}}
+ btn.addEventListener('click',buscar);input.addEventListener('keydown',e=>{if(e.key==='Enter')buscar()});
+ L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);return box;
+};
+buscador.addTo(map);
+
 const info=L.control({position:'bottomleft'});
 info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
 info.addTo(map);
