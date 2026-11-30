@@ -63,7 +63,7 @@ const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribut
 const map=L.map('map',{layers:[calles]});
 L.control.layers({'Mapa de calles':calles,'Mapa oscuro':oscuro,'OpenStreetMap':osm}).addTo(map);
 const COL={Verde:'#2E7D32',Amarillo:'#F9A825',Azul:'#1565C0',Gris:'#757575',Violeta:'#7B1FA2',Revision:'#D97706',Otro:'#BDBDBD'};
-const SITIOS_ROJOS=new Set(["ST00243","ST00231","ST00201","ST00131","ST00125","ST00122","ST00083","ST00079","ST00069","ST00063","ST00061","ST00051","JU00200","JU00047","JU00001"]);
+const SITIOS_ROJOS=new Set(["ST00243","ST00231","ST00201","ST00131","ST00125","ST00122","ST00083","ST00079","ST00069","ST00063","ST00061","ST00051","JU00200","JU00047","JU00042","JU00028","JU00001"]);
 const grupo=L.layerGroup().addTo(map),bounds=[],marcadores=[];
 SITIOS.forEach(s=>{
  const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:SITIOS_ROJOS.has(s.c)?'#D32F2F':(COL[s.cat]||'#999'),fillOpacity:1});
@@ -106,6 +106,6 @@ buscador.onAdd=function(){
 buscador.addTo(map);
 
 const info=L.control({position:'bottomleft'});
-info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#D32F2F">●</span> Vencido <span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
+info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#D32F2F">●</span> Sitios de la captura <span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
 info.addTo(map);
 </script></body></html>
