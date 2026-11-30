@@ -64,7 +64,7 @@ SITIOS.forEach(s=>{
  const ul=document.createElement('ul');ul.className='popup-trabajos';
  (s.tareas||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;ul.appendChild(li)});
  pop.appendChild(ul);
- m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m}); pop.appendChild(ul);m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
+ m.bindPopup(pop,{maxWidth:340});m.addTo(grupo);bounds.push([s.lat,s.lon]);marcadores.push({sitio:s,marker:m});
 });
 map.fitBounds(bounds,{padding:[30,30]});
 
