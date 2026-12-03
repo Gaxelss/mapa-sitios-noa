@@ -58,17 +58,22 @@ const SITIOS = [{"c":"JU00055","n":"Chalicán","ci":"CHALICAN","p":"Jujuy","lat"
 const ZONA_POR_ST={"JU00055":"Jujuy","JU00073":"Jujuy","JU00034":"Jujuy","JU00125":"Jujuy","JU00053":"Jujuy","JU00083":"Jujuy","JU00150":"Jujuy","JU00114":"Jujuy","JU00093":"Jujuy","JU00088":"Jujuy","JU00047":"Jujuy","JU00108":"Jujuy","JU00045":"Jujuy","JU00095":"Jujuy","JU00116":"Jujuy","JU00111":"Jujuy","JU00028":"Jujuy","JU00061":"Jujuy","JU00096":"Jujuy","JU00107":"Jujuy","JU00128":"Jujuy","JU00102":"Jujuy","JU00018":"Jujuy","JU00202":"Jujuy","JU00103":"Jujuy","JU00063":"Jujuy","JU00001":"Jujuy","JU00123":"Jujuy","JU00200":"Jujuy","JU00203":"Jujuy","JU00110":"Jujuy","JU00058":"Jujuy","JU00042":"Jujuy","JU00100":"Jujuy","ST00057":"Salta","ST00245":"Salta","ST00182":"Salta","ST00231":"Salta","ST00125":"Salta","ST00265":"Salta","ST00167":"Orán","ST00069":"Salta","ST00151":"Orán","ST00195":"Metán","ST00113":"Metán","ST00194":"Metán","ST00043":"Metán","ST00083":"Orán","ST00004":"Salta","ST00007":"Salta","ST00096":"Salta","ST00198":"Orán","ST00243":"Metán","ST00206":"Salta","ST00158":"Orán","ST00131":"Salta","ST00153":"Orán","ST00122":"Orán","ST00293":"Orán","ST00008":"Orán","ST00157":"Orán","ST00079":"Metán","ST00235":"Metán","ST00120":"Salta","ST00800":"Salta","ST00355":"Salta","ST00236":"Salta","ST00224":"Salta","ST00212":"Salta","ST00191":"Salta","ST00202":"Salta","ST00210":"Salta","ST00239":"Salta","ST00135":"Salta","ST00061":"Metán","ST00201":"Orán","ST00063":"Orán","ST00266":"Orán","ST00160":"Metán","ST00143":"Salta","ST00056":"Salta","ST00101":"Salta","ST00161":"Orán","ST00051":"Orán"}
 const SITIOS_ENVIADOS=new Set(["ST00293","ST00153","ST00122","ST00212","JU00103","JU00102","JU00093","JU00045","ST00243","ST00007","JU00202","JU00150"]);
 const SITIOS_EN_REVISION=new Set(["ST00293","ST00167","ST00151","ST00051","ST00224","ST00212","ST00202","JU00093"]);
-SITIOS.forEach(s=>{s.zona=ZONA_POR_ST[s.c]||'Sin asignar';s.estadoFiltro=SITIOS_EN_REVISION.has(s.c)?'En revisión':(SITIOS_ENVIADOS.has(s.c)?'Enviado':((s.est||'').toLowerCase().includes('revisión')?'En revisión':'Pendiente'))});
+const COLOR_ESTADO={'Pendiente':'#6B7280','En revisión':'#F57C00','Enviado':'#FBC02D','Aprobado':'#2E7D32','En proceso':'#1976D2','Terminado':'#00897B','Mixto':'#7B1FA2'};
+SITIOS.forEach(s=>{
+ s.zona=ZONA_POR_ST[s.c]||'Sin asignar';
+ const e=(s.est||'').toLowerCase();
+ const estadoOriginal=e.includes('aprob')?'Aprobado':e.includes('proceso')?'En proceso':e.includes('termin')?'Terminado':e.includes('mixto')?'Mixto':'Pendiente';
+ s.estadoFiltro=SITIOS_EN_REVISION.has(s.c)?'En revisión':(SITIOS_ENVIADOS.has(s.c)?'Enviado':(e.includes('revisión')?'En revisión':estadoOriginal));
+});
 const calles=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:19});
 const oscuro=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri',maxZoom:16});
 const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap',maxZoom:19});
 const map=L.map('map',{layers:[calles]});
 L.control.layers({'Mapa de calles':calles,'Mapa oscuro':oscuro,'OpenStreetMap':osm}).addTo(map);
 const COL={Verde:'#2E7D32',Amarillo:'#F9A825',Azul:'#1565C0',Gris:'#757575',Violeta:'#7B1FA2',Revision:'#D97706',Otro:'#BDBDBD'};
-const SITIOS_ROJOS=new Set(["ST00243","ST00231","ST00131","ST00125","ST00122","ST00083","ST00079","ST00069","ST00063","ST00061","ST00051","JU00200","JU00047","JU00042","JU00028","JU00001"]);
 const grupo=L.layerGroup().addTo(map),bounds=[],marcadores=[];
 SITIOS.forEach(s=>{
- const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:SITIOS_EN_REVISION.has(s.c)?'#D97706':(SITIOS_ENVIADOS.has(s.c)?'#F9A825':(SITIOS_ROJOS.has(s.c)?'#D32F2F':(COL[s.cat]||'#999'))),fillOpacity:1});
+ const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:COLOR_ESTADO[s.estadoFiltro]||'#6B7280',fillOpacity:1});
  const pop=document.createElement('div');pop.className='popup-sitio';
  const t=document.createElement('div');t.className='popup-titulo';t.textContent=s.n;pop.appendChild(t);
  const meta=document.createElement('div');meta.className='popup-meta';meta.textContent='Código ST: '+s.c+' · '+s.ci+' · '+s.forms+' formularios';pop.appendChild(meta);
@@ -108,6 +113,6 @@ buscador.onAdd=function(){
 buscador.addTo(map);
 
 const info=L.control({position:'bottomleft'});
-info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Sitios del FormExport</b><br><span style="color:#D32F2F">●</span> Reemplazo filtros de AA <span style="color:#757575">●</span> Abierto <span style="color:#D97706">●</span> En revisión <span style="color:#2E7D32">●</span> Aprobado <span style="color:#F9A825">●</span> Enviado <span style="color:#1565C0">●</span> En proceso <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
+info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Estados de los sitios</b><br><span style="color:#6B7280">●</span> Pendiente &nbsp; <span style="color:#F57C00">●</span> En revisión &nbsp; <span style="color:#FBC02D">●</span> Enviado<br><span style="color:#2E7D32">●</span> Aprobado &nbsp; <span style="color:#1976D2">●</span> En proceso &nbsp; <span style="color:#00897B">●</span> Terminado &nbsp; <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
 info.addTo(map);
 </script></body></html>
