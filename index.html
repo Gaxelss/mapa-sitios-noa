@@ -59,6 +59,8 @@ const ZONA_POR_ST={"JU00055":"Jujuy","JU00073":"Jujuy","JU00034":"Jujuy","JU0012
 const SITIOS_ENVIADOS=new Set(["ST00293","ST00153","ST00122","ST00212","JU00103","JU00102","JU00093","JU00045","ST00243","ST00007","JU00202","JU00150"]);
 const SITIOS_EN_REVISION=new Set(["ST00293","ST00167","ST00151","ST00051","ST00224","ST00212","ST00202","JU00093"]);
 const COLOR_ESTADO={'Pendiente':'#6B7280','En revisión':'#F57C00','Enviado':'#FBC02D','Aprobado':'#2E7D32','En proceso':'#1976D2','Terminado':'#00897B','Mixto':'#7B1FA2'};
+// Registro independiente de sitios con cambio de filtros de AA pendiente (lista recibida 04/12/2026).
+const AA_FILTROS_PENDIENTES=new Set(["ST00231","ST00131","ST00125","ST00122","ST00083","ST00079","ST00069","ST00063","ST00061","ST00051","JU00200","JU00047","JU00001"]);
 SITIOS.forEach(s=>{
  s.zona=ZONA_POR_ST[s.c]||'Sin asignar';
  const e=(s.est||'').toLowerCase();
@@ -73,11 +75,12 @@ L.control.layers({'Mapa de calles':calles,'Mapa oscuro':oscuro,'OpenStreetMap':o
 const COL={Verde:'#2E7D32',Amarillo:'#F9A825',Azul:'#1565C0',Gris:'#757575',Violeta:'#7B1FA2',Revision:'#D97706',Otro:'#BDBDBD'};
 const grupo=L.layerGroup().addTo(map),bounds=[],marcadores=[];
 SITIOS.forEach(s=>{
- const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:COLOR_ESTADO[s.estadoFiltro]||'#6B7280',fillOpacity:1});
+ const m=L.circleMarker([s.lat,s.lon],{radius:8,color:'#fff',weight:2,fillColor:AA_FILTROS_PENDIENTES.has(s.c)?'#D71920':(COLOR_ESTADO[s.estadoFiltro]||'#6B7280'),fillOpacity:1});
  const pop=document.createElement('div');pop.className='popup-sitio';
  const t=document.createElement('div');t.className='popup-titulo';t.textContent=s.n;pop.appendChild(t);
  const meta=document.createElement('div');meta.className='popup-meta';meta.textContent='Código ST: '+s.c+' · '+s.ci+' · '+s.forms+' formularios';pop.appendChild(meta);
  const zona=document.createElement('div');zona.className='popup-meta';zona.textContent='Zona: '+s.zona+' · Estado: '+s.estadoFiltro;pop.appendChild(zona);
+ if(AA_FILTROS_PENDIENTES.has(s.c)){const aa=document.createElement('div');aa.className='popup-meta';aa.style.cssText='color:#D71920;font-weight:700';aa.textContent='CAMBIO DE FILTROS DE AA PENDIENTE';pop.appendChild(aa);}
  const nav=document.createElement('a');nav.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.lat+','+s.lon);nav.target='_blank';nav.rel='noopener';nav.textContent='Cómo llegar en Google Maps';nav.style.cssText='display:inline-block;margin:7px 0;padding:7px 10px;background:#245b8f;color:white;border-radius:5px;text-decoration:none;font-weight:600';pop.appendChild(nav);
  if((s.tareas||[]).length){
   const sub=document.createElement('div');sub.className='popup-subtitulo';sub.textContent='Tareas del sitio';pop.appendChild(sub);
@@ -113,6 +116,6 @@ buscador.onAdd=function(){
 buscador.addTo(map);
 
 const info=L.control({position:'bottomleft'});
-info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Estados de los sitios</b><br><span style="color:#6B7280">●</span> Pendiente &nbsp; <span style="color:#F57C00">●</span> En revisión &nbsp; <span style="color:#FBC02D">●</span> Enviado<br><span style="color:#2E7D32">●</span> Aprobado &nbsp; <span style="color:#1976D2">●</span> En proceso &nbsp; <span style="color:#00897B">●</span> Terminado &nbsp; <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
+info.onAdd=function(){const d=L.DomUtil.create('div','info');d.innerHTML='<b>Estados de los sitios</b><br><span style="color:#D71920">●</span> Cambio de filtros AA pendiente<br><span style="color:#6B7280">●</span> Pendiente &nbsp; <span style="color:#F57C00">●</span> En revisión &nbsp; <span style="color:#FBC02D">●</span> Enviado<br><span style="color:#2E7D32">●</span> Aprobado &nbsp; <span style="color:#1976D2">●</span> En proceso &nbsp; <span style="color:#00897B">●</span> Terminado &nbsp; <span style="color:#7B1FA2">●</span> Mixto<br>'+SITIOS.length+' sitios · '+SITIOS.reduce((n,s)=>n+s.forms,0)+' formularios<br>Actualizado: 30/11/2026';return d};
 info.addTo(map);
 </script></body></html>
